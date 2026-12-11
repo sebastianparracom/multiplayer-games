@@ -1,0 +1,17 @@
+# Never send secrets or local state to the build
+credentials.local.env
+*.local.env
+.env
+.env.*
+**/.env
+**/.data
+
+# Rebuilt inside the image
+**/node_modules
+**/dist
+
+.git
+.claude
+docs
+**/*.log
+.DS_Store

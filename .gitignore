@@ -1,0 +1,25 @@
+# Credenciales y secretos — nunca al repo
+credentials.local.env
+*.local.env
+.env
+.env.*
+!.env.example
+
+# Dependencias y builds
+node_modules/
+dist/
+build/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+
+# Sistema / editores
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Datos locales de desarrollo
+.data/

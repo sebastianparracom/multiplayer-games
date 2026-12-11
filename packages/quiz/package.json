@@ -1,0 +1,19 @@
+{
+  "name": "@mg/quiz",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mg/game-sdk": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}
