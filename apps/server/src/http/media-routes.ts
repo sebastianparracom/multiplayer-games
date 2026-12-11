@@ -24,6 +24,11 @@ export function registerMediaRoutes(app: FastifyInstance, deps: { db: Db; config
         region: 'auto',
         endpoint: `https://${config.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
         credentials: { accessKeyId: config.R2_ACCESS_KEY_ID!, secretAccessKey: config.R2_SECRET_ACCESS_KEY! },
+        // Path-style URLs (account host + /bucket/key) match the CSP connect-src;
+        // the default puts the bucket in the hostname and the browser blocks the upload.
+        forcePathStyle: true,
+        // Don't sign a checksum of an empty body into the URL; the browser uploads the real file.
+        requestChecksumCalculation: 'WHEN_REQUIRED',
       })
     : null;
 

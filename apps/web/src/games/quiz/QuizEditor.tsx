@@ -10,6 +10,12 @@ import type { DraftQuestion, DraftQuiz } from './validate';
 const TYPES: QuestionType[] = ['single', 'multiple', 'truefalse', 'order'];
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
+class UploadError extends Error {
+  constructor(readonly code: string) {
+    super(code);
+  }
+}
+
 const newId = () => `q_${Math.random().toString(36).slice(2, 10)}`;
 
 export function blankQuestion(): DraftQuestion {
@@ -202,11 +208,16 @@ function ImagePicker({ url, onChange }: { url: string | null; onChange: (url: st
         contentType: file.type,
         bytes: file.size,
       });
-      const put = await fetch(res.uploadUrl, { method: 'PUT', headers: res.headers, body: file });
-      if (!put.ok) throw new Error('upload failed');
+      let put: Response;
+      try {
+        put = await fetch(res.uploadUrl, { method: 'PUT', headers: res.headers, body: file });
+      } catch {
+        throw new UploadError('network');
+      }
+      if (!put.ok) throw new UploadError('upload_failed');
       onChange(res.publicUrl);
     } catch (err) {
-      setError(t(errorKey(errorCode(err) === 'generic' ? 'network' : errorCode(err))));
+      setError(t(errorKey(err instanceof UploadError ? err.code : errorCode(err))));
     } finally {
       setBusy(false);
     }
