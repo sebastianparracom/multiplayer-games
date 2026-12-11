@@ -24,6 +24,8 @@ ENV NODE_ENV=production \
     WEB_DIST=/app/web \
     MIGRATIONS_DIR=/app/drizzle
 WORKDIR /app
+# Coolify's health check runs curl or wget inside the container.
+RUN apt-get update && apt-get install -y --no-install-recommends wget && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build --chown=node:node /repo/apps/server/dist ./dist
 COPY --from=build --chown=node:node /repo/apps/server/drizzle ./drizzle
